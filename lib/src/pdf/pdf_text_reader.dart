@@ -54,7 +54,8 @@ class PdfGraphicsWordSource implements PdfWordSource {
           if (wordIndexInLine != -1) {
             searchOffset = wordIndexInLine + word.length;
           }
-          final globalWordStart = lineStartOffset + (wordIndexInLine != -1 ? wordIndexInLine : 0);
+          final globalWordStart =
+              lineStartOffset + (wordIndexInLine != -1 ? wordIndexInLine : 0);
 
           PdfExtractedRun? matchingRun;
           for (final run in lineRuns) {
@@ -69,11 +70,16 @@ class PdfGraphicsWordSource implements PdfWordSource {
           final double x = matchingRun?.bounds.left ?? (i * 50.0);
           final double y = matchingRun?.bounds.top ?? 0.0;
           final double width = matchingRun != null
-              ? (matchingRun.bounds.width / (matchingRun.text.isEmpty ? 1 : matchingRun.text.length)) * word.length
+              ? (matchingRun.bounds.width /
+                      (matchingRun.text.isEmpty
+                          ? 1
+                          : matchingRun.text.length)) *
+                  word.length
               : (word.length * 7.0);
           final double height = matchingRun?.bounds.height ?? 12.0;
 
-          final isBold = trimmedLine == trimmedLine.toUpperCase() && words.length <= 5;
+          final isBold =
+              trimmedLine == trimmedLine.toUpperCase() && words.length <= 5;
 
           items.add(
             TextItem(

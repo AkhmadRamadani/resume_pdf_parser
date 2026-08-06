@@ -76,7 +76,8 @@ List<ProjectEntry> extractProjects(
         .map((l) => l.text)
         .where((t) => t.isNotEmpty && !used.contains(t))
         .toList();
-    return ProjectEntry(project: project, date: date, descriptions: descriptions);
+    return ProjectEntry(
+        project: project, date: date, descriptions: descriptions);
   }).toList();
 }
 

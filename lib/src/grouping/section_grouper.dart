@@ -52,7 +52,8 @@ class SectionGrouper {
     final upper = text.toUpperCase();
     for (final entry in config.sectionKeywords.entries) {
       for (final keyword in entry.value) {
-        if (upper == keyword.toUpperCase() || upper.contains(keyword.toUpperCase())) {
+        if (upper == keyword.toUpperCase() ||
+            upper.contains(keyword.toUpperCase())) {
           // Only treat as a title if the line is short (a title, not a
           // sentence that happens to mention the word "experience").
           if (text.split(' ').length <= 5) return entry.key;

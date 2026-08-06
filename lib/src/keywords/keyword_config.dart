@@ -56,5 +56,9 @@ class KeywordConfig {
   static Future<KeywordConfig> english() =>
       fromAsset('lib/src/keywords/en.json');
 
-  List<FeatureRule> rulesFor(String attribute) => featureSets[attribute] ?? const [];
+  static Future<KeywordConfig> indonesian() =>
+      fromAsset('lib/src/keywords/id.json');
+
+  List<FeatureRule> rulesFor(String attribute) =>
+      featureSets[attribute] ?? const [];
 }

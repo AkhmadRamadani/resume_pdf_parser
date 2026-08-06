@@ -72,7 +72,8 @@ extension LineX on Line {
   }
 
   /// Top y-coordinate of the line (min of its items' y).
-  double get top => isEmpty ? 0 : map((i) => i.y).reduce((a, b) => a < b ? a : b);
+  double get top =>
+      isEmpty ? 0 : map((i) => i.y).reduce((a, b) => a < b ? a : b);
 
   /// Bottom y-coordinate of the line (max of y + height).
   double get bottom =>
@@ -113,7 +114,8 @@ class ResumeSection {
     for (var i = 1; i < lines.length; i++) {
       final gap = gaps[i - 1];
       final bigGap = typicalGap > 0 && gap > typicalGap * gapMultiplier;
-      final boldFallback = typicalGap == 0 && lines[i].isBold && !lines[i - 1].isBold;
+      final boldFallback =
+          typicalGap == 0 && lines[i].isBold && !lines[i - 1].isBold;
       if (bigGap || boldFallback) {
         subsections.add(current);
         current = <Line>[];

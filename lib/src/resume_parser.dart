@@ -30,6 +30,10 @@ class ResumePdfParser {
     return ResumePdfParser(config: await KeywordConfig.english());
   }
 
+  static Future<ResumePdfParser> indonesian() async {
+    return ResumePdfParser(config: await KeywordConfig.indonesian());
+  }
+
   ParsedResume parseBytes(Uint8List pdfBytes) {
     // Step 1: read raw word-level text items, already grouped into
     // visual lines by the underlying PDF library.
@@ -49,7 +53,8 @@ class ResumePdfParser {
     final workExperiences =
         extract.extractWorkExperience(sections['workExperience'] ?? [], config);
     final skills = extract.extractSkills(sections['skills'] ?? []);
-    final projects = extract.extractProjects(sections['projects'] ?? [], config);
+    final projects =
+        extract.extractProjects(sections['projects'] ?? [], config);
 
     final knownKeys = {
       'profile',
