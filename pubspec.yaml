@@ -1,0 +1,30 @@
+name: resume_pdf_parser
+description: >
+  Parses a resume PDF into structured JSON using the
+  algorithm: text extraction -> line grouping ->
+  section grouping -> feature-scoring extraction. Keywords, section
+  titles, and feature rules are all data-driven from JSON so new
+  languages/locales can be added without touching the parsing engine.
+version: 0.1.0
+homepage: https://aramadani.my.id
+publish_to: 'none'
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pdf_document: ^3.3.1
+  pdf_graphics: ^3.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^4.0.0
+
+flutter:
+  assets:
+    - lib/src/keywords/en.json
+    - lib/src/keywords/id.json

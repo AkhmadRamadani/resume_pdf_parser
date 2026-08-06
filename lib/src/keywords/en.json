@@ -1,0 +1,129 @@
+{
+  "locale": "en",
+  "sectionKeywords": {
+    "objective": ["OBJECTIVE", "SUMMARY", "PROFILE", "ABOUT ME", "CAREER SUMMARY"],
+    "education": ["EDUCATION", "ACADEMIC BACKGROUND", "ACADEMIC QUALIFICATIONS"],
+    "workExperience": [
+      "EXPERIENCE",
+      "WORK EXPERIENCE",
+      "EMPLOYMENT",
+      "EMPLOYMENT HISTORY",
+      "WORK HISTORY",
+      "PROFESSIONAL EXPERIENCE"
+    ],
+    "skills": ["SKILLS", "TECHNICAL SKILLS", "SKILL", "CORE COMPETENCIES"],
+    "projects": ["PROJECTS", "PROJECT EXPERIENCE", "PERSONAL PROJECTS"],
+    "certifications": ["CERTIFICATIONS", "CERTIFICATES", "LICENSES", "LICENSES & CERTIFICATIONS"],
+    "awards": ["AWARDS", "HONORS", "HONORS & AWARDS", "ACHIEVEMENTS"],
+    "languages": ["LANGUAGES"],
+    "publications": ["PUBLICATIONS"],
+    "volunteering": ["VOLUNTEER", "VOLUNTEERING", "VOLUNTEER EXPERIENCE"],
+    "references": ["REFERENCES"]
+  },
+  "featureSets": {
+    "name": [
+      { "type": "regex", "pattern": "^[a-zA-Z\\s.]+$", "score": 3 },
+      { "type": "bold", "score": 2 },
+      { "type": "uppercase", "score": 2 },
+      { "type": "onlyItemInLine", "score": 1 },
+      { "type": "hasSymbol", "symbol": "@", "score": -4 },
+      { "type": "hasDigit", "score": -4 },
+      { "type": "hasSymbol", "symbol": ",", "score": -4 },
+      { "type": "hasSymbol", "symbol": "/", "score": -4 }
+    ],
+    "email": [
+      { "type": "regex", "pattern": "\\S+@\\S+\\.\\S+", "score": 4 }
+    ],
+    "phone": [
+      { "type": "regex", "pattern": "\\(?\\d{3}\\)?[\\s-]?\\d{3}[\\s-]?\\d{4}", "score": 4 }
+    ],
+    "location": [
+      { "type": "regex", "pattern": "[A-Z][a-zA-Z\\s]+,\\s?[A-Z]{2}", "score": 3 },
+      { "type": "hasSymbol", "symbol": "@", "score": -4 }
+    ],
+    "url": [
+      { "type": "regex", "pattern": "\\S+\\.[a-z]+/\\S+", "score": 3 },
+      {
+        "type": "keywords",
+        "values": ["linkedin.com", "github.com", "gitlab.com", "portfolio", "behance.net"],
+        "score": 2
+      },
+      { "type": "hasSymbol", "symbol": "@", "score": -4 }
+    ],
+    "school": [
+      {
+        "type": "keywords",
+        "values": [
+          "College",
+          "University",
+          "Institute",
+          "School",
+          "Academy",
+          "Polytechnic",
+          "Politeknik",
+          "Universitas"
+        ],
+        "score": 4
+      },
+      { "type": "bold", "score": 1 }
+    ],
+    "degree": [
+      {
+        "type": "keywords",
+        "values": [
+          "Associate",
+          "Bachelor",
+          "Master",
+          "B.S.",
+          "M.S.",
+          "B.A.",
+          "M.A.",
+          "MBA",
+          "Ph.D.",
+          "Doctor",
+          "Diploma",
+          "Sarjana",
+          "Magister"
+        ],
+        "score": 4
+      }
+    ],
+    "gpa": [
+      { "type": "regex", "pattern": "[0-4]\\.\\d{1,2}", "score": 4 },
+      { "type": "keywords", "values": ["GPA", "IPK"], "score": 1 }
+    ],
+    "date": [
+      { "type": "regex", "pattern": "(?:19|20)\\d{2}", "score": 3 },
+      {
+        "type": "keywords",
+        "values": [
+          "Present", "Current", "Now",
+          "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+          "January", "February", "March", "April", "June", "July",
+          "August", "September", "October", "November", "December",
+          "Spring", "Summer", "Fall", "Winter"
+        ],
+        "score": 2
+      }
+    ],
+    "jobTitle": [
+      {
+        "type": "keywords",
+        "values": [
+          "Engineer", "Developer", "Manager", "Analyst", "Intern",
+          "Designer", "Consultant", "Director", "Lead", "Specialist",
+          "Coordinator", "Officer", "Administrator", "Architect",
+          "Founder", "President", "Executive", "Supervisor"
+        ],
+        "score": 4
+      }
+    ],
+    "company": [
+      { "type": "bold", "score": 2 }
+    ],
+    "project": [
+      { "type": "bold", "score": 2 }
+    ]
+  }
+}

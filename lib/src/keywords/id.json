@@ -1,0 +1,311 @@
+{
+    "locale": "id",
+    "sectionKeywords": {
+        "objective": [
+            "TUJUAN",
+            "RINGKASAN",
+            "PROFIL",
+            "TENTANG SAYA",
+            "RINGKASAN KARIR",
+            "OBJEKTIF"
+        ],
+        "education": [
+            "PENDIDIKAN",
+            "RIWAYAT PENDIDIKAN",
+            "LATAR BELAKANG PENDIDIKAN",
+            "KUALIFIKASI AKADEMIK"
+        ],
+        "workExperience": [
+            "PENGALAMAN",
+            "PENGALAMAN KERJA",
+            "PENGALAMAN PROFESIONAL",
+            "RIWAYAT PEKERJAAN",
+            "RIWAYAT KERJA",
+            "KARIR"
+        ],
+        "skills": [
+            "KEAHLIAN",
+            "KETERAMPILAN",
+            "KEMAMPUAN",
+            "SKILL",
+            "KOMPETENSI",
+            "KOMPETENSI INTI",
+            "KEAHLIAN TEKNIS"
+        ],
+        "projects": [
+            "PROYEK",
+            "PENGALAMAN PROYEK",
+            "PROYEK PRIBADI",
+            "PROYEK MANDIRI"
+        ],
+        "certifications": [
+            "SERTIFIKASI",
+            "SERTIFIKAT",
+            "LISENSI",
+            "LISENSI & SERTIFIKASI"
+        ],
+        "awards": [
+            "PENGHARGAAN",
+            "PRESTASI",
+            "PENCAPAIAN",
+            "PENGHARGAAN & PRESTASI"
+        ],
+        "languages": [
+            "BAHASA",
+            "KEMAMPUAN BAHASA"
+        ],
+        "publications": [
+            "PUBLIKASI",
+            "KARYA TULIS",
+            "PUBLIKASI ILMIAH"
+        ],
+        "volunteering": [
+            "RELAWAN",
+            "KEGIATAN SUKARELA",
+            "PENGALAMAN RELAWAN",
+            "PENGALAMAN SUKARELA"
+        ],
+        "references": [
+            "REFERENSI"
+        ]
+    },
+    "featureSets": {
+        "name": [
+            {
+                "type": "regex",
+                "pattern": "^[a-zA-Z\\s.]+$",
+                "score": 3
+            },
+            {
+                "type": "bold",
+                "score": 2
+            },
+            {
+                "type": "uppercase",
+                "score": 2
+            },
+            {
+                "type": "onlyItemInLine",
+                "score": 1
+            },
+            {
+                "type": "hasSymbol",
+                "symbol": "@",
+                "score": -4
+            },
+            {
+                "type": "hasDigit",
+                "score": -4
+            },
+            {
+                "type": "hasSymbol",
+                "symbol": ",",
+                "score": -4
+            },
+            {
+                "type": "hasSymbol",
+                "symbol": "/",
+                "score": -4
+            }
+        ],
+        "email": [
+            {
+                "type": "regex",
+                "pattern": "\\S+@\\S+\\.\\S+",
+                "score": 4
+            }
+        ],
+        "phone": [
+            {
+                "type": "regex",
+                "pattern": "(\\+?62|0)[\\s-]?8\\d{2}[\\s-]?\\d{3,4}[\\s-]?\\d{3,4}",
+                "score": 4
+            }
+        ],
+        "location": [
+            {
+                "type": "regex",
+                "pattern": "[A-Z][a-zA-Z\\s]+,\\s?(Indonesia|Jawa Timur|Jawa Tengah|Jawa Barat|Bali|DKI Jakarta|Sumatera Utara|Sumatera Selatan|Kalimantan Timur|Sulawesi Selatan)",
+                "score": 3
+            },
+            {
+                "type": "hasSymbol",
+                "symbol": "@",
+                "score": -4
+            }
+        ],
+        "url": [
+            {
+                "type": "regex",
+                "pattern": "\\S+\\.[a-z]+/\\S+",
+                "score": 3
+            },
+            {
+                "type": "keywords",
+                "values": [
+                    "linkedin.com",
+                    "github.com",
+                    "gitlab.com",
+                    "portofolio",
+                    "portfolio",
+                    "behance.net"
+                ],
+                "score": 2
+            },
+            {
+                "type": "hasSymbol",
+                "symbol": "@",
+                "score": -4
+            }
+        ],
+        "school": [
+            {
+                "type": "keywords",
+                "values": [
+                    "Universitas",
+                    "Institut",
+                    "Politeknik",
+                    "Sekolah",
+                    "Akademi",
+                    "STIE",
+                    "STMIK",
+                    "Sekolah Tinggi",
+                    "College",
+                    "University",
+                    "Institute",
+                    "Polytechnic"
+                ],
+                "score": 4
+            },
+            {
+                "type": "bold",
+                "score": 1
+            }
+        ],
+        "degree": [
+            {
+                "type": "keywords",
+                "values": [
+                    "Sarjana",
+                    "Magister",
+                    "Diploma",
+                    "S1",
+                    "S2",
+                    "S3",
+                    "D3",
+                    "D4",
+                    "Doktor",
+                    "Ahli Madya",
+                    "S.Kom",
+                    "S.T",
+                    "M.Kom",
+                    "M.T",
+                    "Bachelor",
+                    "Master",
+                    "MBA",
+                    "Ph.D."
+                ],
+                "score": 4
+            }
+        ],
+        "gpa": [
+            {
+                "type": "regex",
+                "pattern": "[0-4]\\.\\d{1,2}",
+                "score": 4
+            },
+            {
+                "type": "keywords",
+                "values": [
+                    "IPK",
+                    "GPA"
+                ],
+                "score": 1
+            }
+        ],
+        "date": [
+            {
+                "type": "regex",
+                "pattern": "(?:19|20)\\d{2}",
+                "score": 3
+            },
+            {
+                "type": "keywords",
+                "values": [
+                    "Sekarang",
+                    "Saat ini",
+                    "Kini",
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "Mei",
+                    "Jun",
+                    "Jul",
+                    "Agu",
+                    "Sep",
+                    "Okt",
+                    "Nov",
+                    "Des",
+                    "Januari",
+                    "Februari",
+                    "Maret",
+                    "April",
+                    "Juni",
+                    "Juli",
+                    "Agustus",
+                    "September",
+                    "Oktober",
+                    "November",
+                    "Desember",
+                    "Semester Ganjil",
+                    "Semester Genap"
+                ],
+                "score": 2
+            }
+        ],
+        "jobTitle": [
+            {
+                "type": "keywords",
+                "values": [
+                    "Insinyur",
+                    "Pengembang",
+                    "Manajer",
+                    "Analis",
+                    "Magang",
+                    "Perancang",
+                    "Konsultan",
+                    "Direktur",
+                    "Ketua",
+                    "Spesialis",
+                    "Koordinator",
+                    "Staf",
+                    "Administrator",
+                    "Arsitek",
+                    "Pendiri",
+                    "Presiden",
+                    "Eksekutif",
+                    "Supervisor",
+                    "Pengawas",
+                    "Engineer",
+                    "Developer",
+                    "Lead",
+                    "Officer"
+                ],
+                "score": 4
+            }
+        ],
+        "company": [
+            {
+                "type": "bold",
+                "score": 2
+            }
+        ],
+        "project": [
+            {
+                "type": "bold",
+                "score": 2
+            }
+        ]
+    }
+}
